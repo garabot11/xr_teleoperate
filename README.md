@@ -290,6 +290,24 @@ Assuming hand tracking with G1(29 DoF) + Dex3 in simulation with recording:
 (tv) unitree@Host:~/xr_teleoperate/teleop/$ python teleop_hand_and_arm.py --ee=dex3 --sim --record
 ```
 
+For Meta Quest 3 Touch controller tracking with G1(29 DoF) + Dex3:
+
+```bash
+(tv) unitree@Host:~/xr_teleoperate/teleop/$ python teleop_hand_and_arm.py --input-mode=controller --arm=G1_29 --ee=dex3 --sim
+```
+
+The Touch controls are mapped independently for the left and right Dex3 hands:
+
+| Meta Quest 3 input | Dex3 motion |
+| --- | --- |
+| Index trigger | Bend the index finger |
+| Side grip (squeeze) | Bend the middle finger |
+| Trigger and/or grip | Automatically oppose the thumb to the active finger |
+
+Start with `--sim` and verify the full controller travel before using this mode on a physical robot. Dex3 commands are rate-limited, constrained to the joint limits in the local URDF files, and capped relative to the measured joint positions. If the WebXR event stream or the main input-copy loop stops for more than 0.5 seconds, the hands hold their latest measured pose; normal shutdown sends explicit motor-timeout commands.
+
+> **Controller-loss limitation:** the bundled Vuer client can repeat its last sample while the XR session remains connected. A loss of only one Touch controller therefore cannot always be distinguished from a controller held still. Keep the keyboard `q` stop available and validate disconnect behavior in simulation before physical use.
+
 After the program starts, the terminal shows:
 
 <p align="center">   <a href="https://oss-global-cdn.unitree.com/static/735464d237214f6c9edf8c7db9847a0a_1874x1275.png">     <img src="https://oss-global-cdn.unitree.com/static/735464d237214f6c9edf8c7db9847a0a_1874x1275.png" alt="Terminal Start Log" style="width: 75%;">   </a> </p>
